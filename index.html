@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robin Studio — Productos de Autor &amp; Charlas</title>
+  <meta name="description" content="Productos físicos y digitales con diseño de autor, charlas y workshops en vivo. Explora el catálogo y escríbeme directo por WhatsApp." />
+  <meta name="theme-color" content="#07090e" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Robin Studio — Productos de Autor &amp; Charlas" />
+  <meta property="og:description" content="Explora el catálogo de productos y conoce las charlas y workshops disponibles. Contacto directo por WhatsApp." />
+  <meta property="og:image" content="assets/hero-showcase.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2307090e'/%3E%3Ccircle cx='32' cy='32' r='26' fill='%232ee59d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23051b11'%3ER%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Syne (Display) + Plus Jakarta Sans (UI) + Instrument Serif (Editorial Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior de progreso de lectura -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navbar flotante estilo cápsula -->
+  <header class="navbar-wrap">
+    <div class="container">
+      <div class="navbar" id="navbar">
+        <a href="#inicio" class="brand" aria-label="Inicio">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span class="brand-text"><span data-brand-name>Robin</span> <span class="brand-accent" data-brand-highlight>Studio</span></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+          <a href="#inicio" class="nav-link">Inicio</a>
+          <a href="#productos" class="nav-link">Productos</a>
+          <a href="#charlas" class="nav-link">Charlas</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#" class="btn btn-whatsapp btn-sm" data-wa-link data-wa-msg="Hola, vengo desde tu web y quiero conversar contigo." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO CINEMATOGRÁFICO CON VIDEO FULL-BLEED -->
+    <section class="hero" id="inicio">
+      <div class="hero-media-layer" aria-hidden="true">
+        <video
+          id="heroVideo"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/hero-showcase.jpg"
+        >
+          <source src="assets/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-video-scrim"></div>
+        <div class="hero-spotlight" id="heroSpotlight"></div>
+        <div class="hero-grain"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-stage-grid">
+          <div class="hero-main">
+            <div class="hero-eyebrow-row">
+              <span class="hero-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span data-role-label>Productos · Charlas &amp; Workshops</span>
+              </span>
+              <span class="hero-tag-year">EDICIÓN 2026</span>
+            </div>
+
+            <h1 class="hero-title">
+              Objetos con <em>carácter.</em><br />
+              Ideas que <em>mueven</em> equipos.
+            </h1>
+
+            <p class="hero-subtitle">
+              Una vitrina viva donde convergen mis productos físicos y digitales junto a las charlas que dicto en escenarios y empresas. Sin intermediarios: explora y escríbeme directo por WhatsApp.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#productos" class="btn btn-acid btn-lg">
+                <span>Explorar catálogo</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+
+              <button type="button" class="btn btn-glass btn-lg" id="heroShowMoreBtn" aria-expanded="false" aria-controls="heroMorePanel">
+                <span id="heroShowMoreText">Mostrar más</span>
+                <svg class="icon chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+
+              <a href="#charlas" class="btn btn-ghost-light btn-lg">
+                <span>Ver charlas</span>
+              </a>
+            </div>
+
+            <!-- Panel expandible "Mostrar más" estilo Bento Command Drawer -->
+            <div class="hero-more-panel" id="heroMorePanel" hidden>
+              <div class="hero-more-grid">
+                <a href="#productos" class="hero-more-card">
+                  <span class="hero-more-kicker">01 · VITRINA</span>
+                  <h3>Productos de autor</h3>
+                  <p>Ediciones físicas, sistemas digitales y packs corporativos listos para envío o descarga.</p>
+                  <span class="hero-more-arrow">Ir al catálogo &rarr;</span>
+                </a>
+                <a href="#charlas" class="hero-more-card">
+                  <span class="hero-more-kicker">02 · ESCENARIO</span>
+                  <h3>Charlas a medida</h3>
+                  <p>Keynotes y talleres prácticos sobre diseño de producto, comunicación e innovación.</p>
+                  <span class="hero-more-arrow">Explorar agenda &rarr;</span>
+                </a>
+                <a href="#" class="hero-more-card hero-more-wa" data-wa-link data-wa-msg="Hola, vi tu página web y quiero conocer más sobre tus productos y charlas." target="_blank" rel="noopener noreferrer">
+                  <span class="hero-more-kicker">03 · CONEXIÓN DIRECTA</span>
+                  <h3>Respuesta por WhatsApp</h3>
+                  <p>Arma tu lista de interés o cotiza una fecha en menos de un minuto desde aquí.</p>
+                  <span class="hero-more-arrow">Abrir WhatsApp &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta visual de presencia en escenario -->
+          <aside class="hero-speaker-card" aria-label="Presentación del ponente">
+            <a href="#charlas" class="hero-speaker-frame">
+              <img src="assets/charla-escenario.jpg" alt="Robin en escenario principal durante evento de reconocimiento" />
+              <div class="hero-speaker-overlay">
+                <span class="hero-speaker-kicker">En escenario</span>
+                <p class="hero-speaker-caption">Conferencias, liderazgo y acompañamiento a equipos.</p>
+                <span class="hero-speaker-link">Ver momentos &rarr;</span>
+              </div>
+            </a>
+          </aside>
+        </div>
+
+        <!-- Barra inferior del Hero: métricas + control HUD del video -->
+        <div class="hero-bottom-bar">
+          <div class="hero-stats" id="heroStats"></div>
+
+          <div class="hero-video-hud" aria-label="Control del video de portada">
+            <div class="hud-meta">
+              <span class="hud-dot" id="hudStatusDot" aria-hidden="true"></span>
+              <span class="hud-label" id="hudLabel">REEL EN VIVO · STUDIO</span>
+            </div>
+            <div class="hud-progress-track" aria-hidden="true">
+              <div class="hud-progress-fill" id="hudProgress"></div>
+            </div>
+            <button type="button" class="hud-toggle-btn" id="videoToggleBtn" aria-label="Pausar video de portada" title="Pausar o reproducir video">
+              <svg id="videoPauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg id="videoPlayIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINTA CINÉTICA / MARQUEE -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span>PRODUCTOS DE AUTOR</span>
+        <span class="marquee-sep">✦</span>
+        <span>CHARLAS &amp; WORKSHOPS</span>
+        <span class="marquee-sep">✦</span>
+        <span>DISEÑO QUE CONECTA</span>
+        <span class="marquee-sep">✦</span>
+        <span>ATENCIÓN DIRECTA WHATSAPP</span>
+        <span class="marquee-sep">✦</span>
+        <span>PRESENCIAL &amp; ONLINE</span>
+        <span class="marquee-sep">✦</span>
+        <span>PRODUCTOS DE AUTOR</span>
+        <span class="marquee-sep">✦</span>
+        <span>CHARLAS &amp; WORKSHOPS</span>
+        <span class="marquee-sep">✦</span>
+        <span>DISEÑO QUE CONECTA</span>
+        <span class="marquee-sep">✦</span>
+        <span>ATENCIÓN DIRECTA WHATSAPP</span>
+        <span class="marquee-sep">✦</span>
+        <span>PRESENCIAL &amp; ONLINE</span>
+        <span class="marquee-sep">✦</span>
+      </div>
+    </div>
+
+    <!-- SECCIÓN BENTO DE PRODUCTOS -->
+    <section class="section section-paper" id="productos">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <span class="section-eyebrow">01 / Catálogo</span>
+            <h2 class="section-title">Productos seleccionados</h2>
+            <p class="section-desc">
+              Cada pieza está pensada al detalle. Puedes consultar una por WhatsApp al instante o sumar varias a <strong>tu lista de consulta</strong>.
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="productFilters" role="tablist" aria-label="Filtrar productos por categoría">
+            <button type="button" class="filter-tab active" data-filter="Todos" role="tab" aria-selected="true">Todos</button>
+            <button type="button" class="filter-tab" data-filter="Físico" role="tab" aria-selected="false">Físicos</button>
+            <button type="button" class="filter-tab" data-filter="Digital" role="tab" aria-selected="false">Digitales</button>
+            <button type="button" class="filter-tab" data-filter="Servicios" role="tab" aria-selected="false">Empresas &amp; 1:1</button>
+          </div>
+        </div>
+
+        <div class="bento-products-grid" id="productsGrid"></div>
+
+        <div class="section-footer" id="productsFooter">
+          <button type="button" class="btn btn-ink btn-lg" id="toggleProductsBtn">
+            <span id="toggleProductsText">Mostrar más productos</span>
+            <svg class="icon chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN STAGE DE CHARLAS (SPLIT EDITORIAL + COTIZADOR INTERACTIVO) -->
+    <section class="section section-stage" id="charlas">
+      <div class="container">
+        <div class="stage-layout">
+          <!-- Columna izquierda sticky: foto + cotizador rápido de charla -->
+          <aside class="stage-sidebar" data-reveal>
+            <span class="section-eyebrow eyebrow-acid">02 / Conferencias &amp; Talleres</span>
+            <h2 class="section-title title-light">Charlas que dicto</h2>
+            <p class="stage-intro">
+              Subo al escenario para compartir herramientas accionables sobre producto, comunicación y mentalidad creativa. Sin diapositivas eternas: historias reales y práctica aplicable.
+            </p>
+
+            <div class="stage-photo-card">
+              <button type="button" class="stage-photo-trigger" data-open-moment="momento-conferencia" aria-label="Ampliar foto: Charlas y presentaciones en vivo">
+                <img src="assets/charla-conferencia.jpg" alt="Robin dictando una charla y presentación en vivo" class="stage-photo" />
+                <div class="stage-photo-badge">
+                  <span class="pulse-dot" aria-hidden="true"></span>
+                  <span>Agenda abierta 2026</span>
+                </div>
+                <div class="stage-photo-caption">
+                  <span class="stage-photo-kicker">Ponencia presencial</span>
+                  <h4>Charlas y presentaciones en vivo</h4>
+                  <p>Espacios presenciales donde comparto herramientas prácticas sobre productos, bienestar y comunicación efectiva.</p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Configurador rápido para salir de lo común -->
+            <div class="talk-configurator">
+              <h3 class="config-title">Arma tu charla ideal en 10 segundos</h3>
+              <div class="config-row">
+                <label for="cfgFormat">Formato</label>
+                <select id="cfgFormat">
+                  <option value="Keynote (45-60 min)">Keynote (45-60 min)</option>
+                  <option value="Workshop práctico (2-3 horas)">Workshop práctico (2-3 horas)</option>
+                  <option value="Charla Online / Webinar">Charla Online / Webinar</option>
+                </select>
+              </div>
+              <div class="config-row">
+                <label for="cfgAudience">Tamaño de audiencia</label>
+                <select id="cfgAudience">
+                  <option value="Equipo reducido (hasta 40 personas)">Equipo reducido (hasta 40)</option>
+                  <option value="Auditorio medio (40 a 180 personas)">Auditorio medio (40 - 180)</option>
+                  <option value="Gran evento (+200 personas)">Gran evento (+200)</option>
+                </select>
+              </div>
+              <a href="#" id="cfgWaBtn" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+                <span>Cotizar esta combinación</span>
+              </a>
+            </div>
+          </aside>
+
+          <!-- Columna derecha: Agenda editorial interactiva de charlas -->
+          <div class="stage-list-col">
+            <div class="talks-toolbar">
+              <h3 class="talks-subhead">Repertorio de charlas</h3>
+              <div class="filter-tabs filter-tabs-dark" id="talkFilters" role="tablist" aria-label="Filtrar charlas por formato">
+                <button type="button" class="filter-tab active" data-filter="Todas" role="tab" aria-selected="true">Todas</button>
+                <button type="button" class="filter-tab" data-filter="Keynote" role="tab" aria-selected="false">Keynote</button>
+                <button type="button" class="filter-tab" data-filter="Workshop" role="tab" aria-selected="false">Workshop</button>
+                <button type="button" class="filter-tab" data-filter="Empresas" role="tab" aria-selected="false">Empresas</button>
+                <button type="button" class="filter-tab" data-filter="Online" role="tab" aria-selected="false">Online</button>
+              </div>
+            </div>
+
+            <div class="talks-agenda" id="talksGrid"></div>
+
+            <div class="section-footer" id="talksFooter">
+              <button type="button" class="btn btn-glass btn-lg" id="toggleTalksBtn">
+                <span id="toggleTalksText">Mostrar más charlas</span>
+                <svg class="icon chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galería de momentos reales en charlas, equipo y eventos -->
+        <div class="stage-moments" data-reveal>
+          <div class="stage-moments-header">
+            <div>
+              <span class="section-eyebrow eyebrow-acid">En acción</span>
+              <h3 class="stage-moments-title">Momentos de charlas, equipo y reconocimientos</h3>
+            </div>
+            <p class="stage-moments-desc">
+              Experiencias reales compartiendo en escenario, acompañando equipos en viaje y celebrando cada avance.
+            </p>
+          </div>
+          <div class="stage-moments-grid" id="talkMomentsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE TESTIMONIOS / RESPALDO -->
+    <section class="section section-proof" id="testimonios">
+      <div class="container">
+        <div class="proof-header" data-reveal>
+          <span class="section-eyebrow">Respaldo real</span>
+          <h2 class="section-title">Lo que dicen quienes ya trabajaron conmigo</h2>
+        </div>
+        <div class="proof-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO CON CONSTRUCTOR DIRECTO DE WHATSAPP -->
+    <section class="section section-paper" id="contacto">
+      <div class="container">
+        <div class="contact-bento" data-reveal>
+          <div class="contact-info">
+            <span class="section-eyebrow">03 / Contacto directo</span>
+            <h2 class="section-title">¿Conversamos hoy?</h2>
+            <p class="section-desc">
+              Escríbeme por WhatsApp para pedir productos, solicitar envíos o coordinar una charla presencial u online para tu equipo o evento.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <span data-location>Latinoamérica · Presencial &amp; Online</span>
+              </li>
+              <li>
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <a href="mailto:hola@robinstudio.com" data-email-link>hola@robinstudio.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="wa-builder" id="waForm">
+            <h3 class="wa-builder-title">Mensaje directo a WhatsApp</h3>
+            <div class="form-group">
+              <label for="waName">Tu nombre</label>
+              <input type="text" id="waName" name="name" placeholder="Ej. Camila Pérez" required />
+            </div>
+            <div class="form-group">
+              <label for="waTopic">¿Sobre qué tema?</label>
+              <select id="waTopic" name="topic">
+                <option value="Compra o información de productos">Compra o información de productos</option>
+                <option value="Invitar a dictar una charla / workshop">Invitar a dictar una charla / workshop</option>
+                <option value="Cotización corporativa / por volumen">Cotización corporativa / por volumen</option>
+                <option value="Otra consulta">Otra consulta</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="waNotes">Mensaje breve (opcional)</label>
+              <textarea id="waNotes" name="notes" rows="3" placeholder="Cuéntame qué producto buscas o la fecha estimada de tu evento..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-whatsapp btn-lg btn-block">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>Enviar por WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span><strong data-brand-name>Robin</strong> <span data-brand-highlight>Studio</span></span>
+      </div>
+      <p class="footer-copy">&copy; <span id="currentYear"></span> Todos los derechos reservados.</p>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#productos">Productos</a>
+        <a href="#charlas">Charlas</a>
+        <a href="#" data-wa-link target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DOCK FLOTANTE DE SELECCIÓN ("MI CONSULTA") -->
+  <div class="selection-dock" id="selectionDock" hidden aria-live="polite">
+    <div class="selection-dock-info">
+      <span class="selection-count" id="selectionCount">0</span>
+      <span>en tu consulta</span>
+    </div>
+    <button type="button" class="selection-clear" id="selectionClearBtn" title="Vaciar selección" aria-label="Vaciar selección">&times;</button>
+    <a href="#" class="btn btn-whatsapp btn-sm" id="selectionSendBtn" target="_blank" rel="noopener noreferrer">
+      Enviar lista por WhatsApp &rarr;
+    </a>
+  </div>
+
+  <!-- AVISO DISCRETO (TOAST) -->
+  <div class="toast-notice" id="toastNotice" hidden role="status" aria-live="polite"></div>
+
+  <!-- MODAL DETALLE DE PRODUCTO -->
+  <div class="modal-backdrop" id="productModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar detalle">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img src="" alt="" id="modalImg" />
+        </div>
+        <div class="modal-body">
+          <span class="modal-badge" id="modalBadge"></span>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-desc" id="modalDesc"></p>
+          <ul class="modal-features" id="modalFeatures"></ul>
+          <div class="modal-cta-stack">
+            <a href="#" class="btn btn-whatsapp btn-lg btn-block" id="modalWaBtn" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>Consultar este producto por WhatsApp</span>
+            </a>
+            <button type="button" class="btn btn-secondary btn-block" id="modalSelectBtn">+ Añadir a mi consulta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE MOMENTOS Y CHARLAS -->
+  <div class="moment-lightbox" id="momentLightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="moment-lightbox-dialog">
+      <button type="button" class="moment-lightbox-close" id="lightboxCloseBtn" aria-label="Cerrar imagen">&times;</button>
+      <div class="moment-lightbox-media">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Foto anterior">&#8249;</button>
+        <img src="" alt="" id="lightboxImg" />
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Siguiente foto">&#8250;</button>
+      </div>
+      <div class="moment-lightbox-caption">
+        <div class="moment-lightbox-meta">
+          <span class="moment-tag" id="lightboxTag"></span>
+          <span class="moment-counter" id="lightboxCounter">1 / 4</span>
+        </div>
+        <h3 class="moment-lightbox-title" id="lightboxTitle"></h3>
+        <p class="moment-lightbox-desc" id="lightboxDesc"></p>
+        <div class="moment-lightbox-actions">
+          <a href="#" class="btn btn-whatsapp btn-sm" id="lightboxWaBtn" target="_blank" rel="noopener noreferrer">
+            <span>Consultar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a href="#" class="wa-float" data-wa-link data-wa-msg="Hola, vengo desde tu web y quisiera hacer una consulta." target="_blank" rel="noopener noreferrer" aria-label="Chatear por WhatsApp">
+    <span class="wa-float-tooltip">¿Hablamos por WhatsApp?</span>
+    <span class="wa-float-pulse" aria-hidden="true"></span>
+    <svg class="wa-float-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.98L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.06 21.84h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.89 9.89 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.92 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+  </a>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
